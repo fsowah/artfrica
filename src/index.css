@@ -1,0 +1,284 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ─── Design Tokens: Space Evolution ─────────────────────────────────── */
+:root {
+  /* Core Palette */
+  --bg:            #000000;
+  --surface:       #050608;
+  --surface-low:   #0a0c10;
+  --surface-mid:   #11141a;
+  
+  --primary:       #00a3ff; /* Galactic Blue */
+  --primary-glow:  rgba(0, 163, 255, 0.4);
+  --primary-soft:  rgba(0, 163, 255, 0.08);
+
+  --secondary:     #ff8a00; /* Sunlight Amber */
+  --secondary-glow:rgba(255, 138, 0, 0.35);
+  
+  --text:          #ffffff;
+  --text-muted:    #c4ccd4;
+  --text-faint:    #808c9d;
+
+  --border:        rgba(255, 255, 255, 0.1);
+  --border-glow:   rgba(0, 163, 255, 0.2);
+
+  /* Typography */
+  --font-serif:    'Playfair Display', serif;
+  --font-sans:     'Inter', sans-serif;
+  --font-mono:     'JetBrains Mono', monospace;
+
+  --radius-sm:     4px;
+  --radius-md:     12px;
+  --radius-lg:     24px;
+  --radius-full:   9999px;
+
+  /* Responsive Spacing */
+  --section-pad:   clamp(80px, 12vw, 160px) clamp(24px, 8vw, 100px);
+  --side-pad:      clamp(24px, 8vw, 100px);
+  --container-max: 1440px;
+}
+
+/* ─── Base Styles ─────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 2px; }
+
+/* ─── Typography ─────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-head);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+p { color: var(--text-muted); line-height: 1.7; }
+a { text-decoration: none; color: inherit; }
+
+/* ─── Glassmorphism Utilities ───────────────────────── */
+.glass {
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+.glass-primary {
+  background: rgba(214, 76, 7, 0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(214, 76, 7, 0.15);
+  box-shadow: 0 0 30px rgba(214, 76, 7, 0.06), 0 8px 32px rgba(0,0,0,0.4);
+}
+
+/* ─── Glow Utilities ────────────────────────────────── */
+.glow-primary { box-shadow: 0 0 20px var(--primary-glow), 0 0 60px rgba(214, 76, 7, 0.1); }
+.glow-amber { box-shadow: 0 0 20px var(--secondary-glow); }
+.text-glow  { text-shadow: 0 0 30px var(--primary-glow); }
+
+/* ─── 3D Utilities ───────────────────────────────────── */
+.preserve-3d { transform-style: preserve-3d; }
+.perspective-container { perspective: 1200px; }
+.backface-hidden { backface-visibility: hidden; }
+
+/* ─── Global Textures ───────────────────────────────── */
+.noise-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background-image: url('https://grainy-gradients.vercel.app/noise.svg');
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: overlay;
+}
+
+.scanlines {
+  position: fixed; inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(18, 16, 16, 0) 50%,
+    rgba(0, 0, 0, 0.2) 50%
+  );
+  background-size: 100% 4px;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: 0.15;
+}
+
+/* ─── Layered Depth Shadows ─────────────────────────── */
+.depth-1 { box-shadow: 0 4px 12px rgba(0,0,0,0.5); }
+.depth-2 { box-shadow: 0 12px 32px rgba(0,0,0,0.6); }
+.depth-3 { box-shadow: 0 24px 64px rgba(0,0,0,0.7), 0 0 40px rgba(214, 76, 7, 0.05); }
+
+/* ─── Section Layout ─────────────────────────────────── */
+.section {
+  padding: var(--section-pad);
+  max-width: var(--container-max);
+  margin: 0 auto;
+  position: relative;
+}
+
+/* ─── Label Caps ──────────────────────────────────────── */
+.label-caps {
+  font-family: var(--font-head);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+/* ─── Animations ─────────────────────────────────────── */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 20px var(--primary-glow); }
+  50%       { box-shadow: 0 0 40px var(--primary-glow), 0 0 80px rgba(214, 76, 7, 0.15); }
+}
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%       { transform: translateY(-12px) rotate(1deg); }
+}
+@keyframes float-deep {
+  0%, 100% { transform: translate3d(0, 0, 0) rotateX(0deg); }
+  50%       { transform: translate3d(0, -20px, 40px) rotateX(2deg); }
+}
+@keyframes scan-line {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.animate-float       { animation: float 6s ease-in-out infinite; }
+.animate-float-deep  { animation: float-deep 8s ease-in-out infinite; transform-style: preserve-3d; }
+.animate-glow-pulse  { animation: glow-pulse 3s ease-in-out infinite; }
+.animate-spin-slow   { animation: spin-slow 20s linear infinite; }
+
+/* ─── Status Dot ─────────────────────────────────────── */
+.status-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 8px var(--primary-glow);
+  animation: glow-pulse 2s ease-in-out infinite;
+  display: inline-block;
+}
+.status-dot.amber { background: var(--primary-alt); box-shadow: 0 0 8px var(--secondary-glow); }
+.status-dot.red   { background: var(--accent-red); box-shadow: 0 0 8px rgba(196, 32, 0, 0.5); }
+.status-dot.olive { background: var(--accent-green); box-shadow: 0 0 8px rgba(118, 130, 0, 0.5); }
+
+/* ─── Buttons ─────────────────────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--primary);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 18px 40px;
+  border: none;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  box-shadow: 0 10px 30px var(--primary-soft);
+}
+.btn-primary:hover {
+  box-shadow: 0 15px 45px var(--primary-glow);
+  transform: translateY(-4px);
+  background: #00b4ff;
+}
+.btn-primary:active { transform: scale(0.98); }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 17px 38px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+.btn-ghost:hover {
+  border-color: #fff;
+  background: rgba(255,255,255,0.05);
+  transform: translateY(-4px);
+}
+.btn-ghost:active { transform: scale(0.98); }
+
+/* ─── Mobile Responsiveness ────────────────────────────── */
+@media (max-width: 1024px) {
+  .hide-tablet { display: none !important; }
+  .show-tablet { display: block !important; }
+  
+  :root {
+    --section-pad: clamp(60px, 10vw, 120px) 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: clamp(60px, 15vw, 120px);
+  }
+  
+  .desktop-nav {
+    gap: 16px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --section-pad: 80px 20px;
+  }
+}
